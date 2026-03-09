@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>M-PESA Payment</title>
+<style>
+body{
+font-family:Arial;
+background:#0c5a34;
+color:white;
+padding:20px;
+}
+.box{
+background:#1a7a4b;
+padding:20px;
+border-radius:12px;
+}
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+}
+button{
+margin-top:15px;
+width:100%;
+padding:12px;
+background:#00c853;
+border:none;
+border-radius:8px;
+color:white;
+font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h3>M-PESA STK Push</h3>
+<input id="phone" placeholder="07XXXXXXXX">
+<button onclick="pay()">Pay Now</button>
+</div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const amount = urlParams.get('amount');
+
+function pay(){
+const phone = document.getElementById("phone").value
+
+fetch("/api/stk",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+phone:phone,
+amount:amount
+})
+})
+.then(res=>res.json())
+.then(data=>{
+alert("STK Push sent. Check your phone.")
+window.location="success.html"
+})
+}
+</script>
+
+</body>
+</html>
